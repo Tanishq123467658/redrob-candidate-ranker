@@ -1,0 +1,65 @@
+team_name: "your-team-name-here"
+
+primary_contact:
+  name: "Full Name"
+  email: "primary@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Full Name"
+    email: "primary@example.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl.gz --out ./submission.csv"
+
+compute:
+  platform: "Local Windows Machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Antigravity (Google DeepMind)"
+
+ai_usage_summary: |
+  Used Antigravity AI assistant for architecture design, code review, and
+  implementation guidance. All candidate data was processed locally.
+  No candidate profiles were sent to any external LLM service.
+  The ranking logic, scoring weights, and JD analysis were designed by
+  the team and verified against the competition spec.
+
+methodology_summary: |
+  Five-stage ranking pipeline: (1) JD parsed into structured 8-field JSON
+  capturing required skills, hard disqualifiers, and behavioral expectations.
+  (2) Hybrid retrieval — BM25 + FAISS dense (BAAI/bge-small-en-v1.5) +
+  behavioral signal filter, fused via Reciprocal Rank Fusion (k=60) to
+  produce a top-1000 candidate pool. (3) Feature engineering: 19 normalized
+  features across profile (skill match with proficiency/trust weighting,
+  education tier, certs), career (consulting ratio, production ML months,
+  tenure stability), behavioral (response rate, GitHub, notice, activity),
+  and 5 derived composites (production_systems_experience_score,
+  retrieval_systems_expertise_score, embeddings_and_vectors_score,
+  ranking_evaluation_score, github_quality_indicator). Honeypot detection
+  flags impossible timeline/skill profiles. (4) Cross-encoder reranking
+  (BAAI/bge-reranker-base) on top-200 with multiplicative penalties (pure
+  consulting ×0.25, honeypot ×0.0, keyword stuffing ×0.50) and rewards
+  (retrieval expert ×1.20, product company ML ×1.15). (5) 6-weight final
+  score (BM25 0.10, dense 0.20, reranker 0.25, behavioral 0.15,
+  feature engineering 0.30) with per-candidate factual reasoning.
+  Runtime: ~4.5 min on 16GB CPU. Streamlit dashboard for weight tuning.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

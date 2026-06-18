@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Data Files (Exclude the large candidate datasets)
+*.jsonl
+*.jsonl.gz
+\[PUB\] India_runs_data_and_ai_challenge/
+sample_candidates.json
+jd_features.json
+scored_candidates.json
+
+# Outputs & Submissions
+submission.csv
+test_submission.csv
+ranking_pipeline.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

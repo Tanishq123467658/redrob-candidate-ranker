@@ -1,0 +1,59 @@
+# =============================================================================
+# Redrob Hackathon: Intelligent Candidate Discovery & Ranking System
+# requirements.txt — CPU-only, uv-compatible
+# =============================================================================
+# Install: uv pip install -r requirements.txt
+# =============================================================================
+
+# --- Core Data Processing ---
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+
+# --- Sparse Retrieval (BM25) ---
+rank-bm25>=0.2.2
+
+# --- Dense Retrieval & Embeddings ---
+# CPU-only; do NOT install faiss-gpu
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+
+# --- PyTorch (CPU-only) ---
+# NOTE: If torch is not already installed, uv will pull the CPU wheel automatically.
+# If you already have a GPU torch, this constraint still works for CPU inference.
+torch>=2.2.0
+
+# --- Transformers & Tokenizers ---
+transformers>=4.40.0
+tokenizers>=0.19.0
+huggingface-hub>=0.22.0
+
+# --- Text / NLP Utilities ---
+# For JD and document text processing
+nltk>=3.8.0
+regex>=2024.0.0
+
+# --- Web Framework ---
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+
+# --- Streamlit Frontend ---
+streamlit>=1.35.0
+plotly>=5.20.0
+
+# --- DOCX Parsing (for reading job_description.docx) ---
+python-docx>=1.1.0
+
+# --- YAML (for submission_metadata) ---
+PyYAML>=6.0
+
+# --- Logging & Progress ---
+tqdm>=4.66.0
+loguru>=0.7.0
+
+# --- Validation & Testing ---
+jsonschema>=4.22.0
+
+# --- Utilities ---
+python-dateutil>=2.9.0
+typing-extensions>=4.11.0
